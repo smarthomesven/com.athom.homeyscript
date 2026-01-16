@@ -9,7 +9,6 @@ const https = require('https');
 const uuid = require('uuid');
 
 const Homey = require('homey');
-const { HomeyAPI: HomeyAPILegacy } = require('athom-api');
 const { HomeyAPIV2, HomeyAPIV3Local } = require('homey-api');
 const fetch = require('node-fetch');
 const _ = require('lodash');
@@ -62,7 +61,7 @@ module.exports = class HomeyScriptApp extends Homey.App {
       return props;
     })();
 
-    const exampleFolder = this.homey.platformVersion >= 2 ? 'examples' : 'examples-v1';
+    const exampleFolder = 'examples';
 
     if (!this.scripts) {
       this.log('No scripts found.');
@@ -182,23 +181,8 @@ module.exports = class HomeyScriptApp extends Homey.App {
   }
 
   getHomeyAPI({ version }) {
-    if (version >= 2) {
       const api = this.createAppApi();
       return api;
-    }
-
-    const api = new HomeyAPILegacy({
-      localUrl: this.localUrl,
-      baseUrl: this.localUrl,
-      token: this.sessionToken,
-      apiVersion: 2,
-      online: true,
-    }, () => {
-      // called by HomeyAPI on 401 requests
-      api.setToken(this.sessionToken);
-    });
-
-    return api;
   }
 
   async onFlowGetScriptAutocomplete(query) {
@@ -299,7 +283,7 @@ module.exports = class HomeyScriptApp extends Homey.App {
 
       // 3rd party modules
       _,
-      fetch,
+      fetch: fetch.default || fetch,
       http,
       https,
       URLSearchParams,

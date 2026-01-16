@@ -32,20 +32,18 @@
   },
   "homepage": "https://github.com/athombv/com.athom.homeyscript#readme",
   "dependencies": {
-    "athom-api": "^3.9.2",
-    "homey-api": "^3.4.33",
+    "homey-api": "^3.16.0",
     "lodash": "^4.17.21",
-    "node-fetch": "^2.7.0",
-    "uuid": "^8.3.2"
+    "node-fetch": "^3.3.2",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.5",
     "concurrently": "^8.2.2",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^9.1.0",
-    "homey-jsdoc-template": "github:athombv/homey-jsdoc-template#1.5.2",
-    "jsdoc": "^3.6.11",
-    "jsdoc-ts-utils": "^5.0.0",
+    "jsdoc": "^4.0.5",
+    "jsdoc-ts-utils": "^6.0.0",
     "prettier": "^3.2.5",
     "serve": "^14.2.3",
     "watch": "^1.0.2"
